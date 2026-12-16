@@ -54,7 +54,7 @@ export const navItems = [
 
 export type NavKey = (typeof navItems)[number]["key"];
 export type SkillId = "python" | "sql" | "excel" | "powerbi" | "german" | "analytics";
-export type ProjectId = "excel" | "python" | "sql";
+export type ProjectId = "noc" | "scholarship" | "debt";
 
 export interface SiteContent {
   nav: Record<NavKey, string>;
@@ -74,7 +74,15 @@ export interface SiteContent {
   skills: { title: string; items: { id: SkillId; title: string; description: string }[] };
   projects: {
     title: string;
-    items: { id: ProjectId; title: string; badge: string; description: string; tags: string[] }[];
+    githubButton: string;
+    demoButton: string;
+    items: {
+      id: ProjectId;
+      title: string;
+      badge: string;
+      githubUrl: string;
+      demoUrl: string | null;
+    }[];
   };
   contact: {
     title: string;
@@ -133,30 +141,29 @@ export const content: Record<Lang, SiteContent> = {
     },
     projects: {
       title: "Projects",
+      githubButton: "View on GitHub",
+      demoButton: "Live Demo",
       items: [
         {
-          id: "excel",
-          title: "Sales Dashboard Excel",
-          badge: "Excel",
-          description:
-            "Interactive sales dashboard analyzing regional revenue trends, profit margins and top products using Excel Pivot & Charts. Delivered insights to improve 15% sales performance.",
-          tags: ["Excel", "Pivot", "Analytics"],
+          id: "noc",
+          title: "Nepal NOC Data Analysis",
+          badge: "Data Analysis",
+          githubUrl: siteConfig.github.url,
+          demoUrl: null,
         },
         {
-          id: "python",
-          title: "Python Data Cleaning",
-          badge: "Python",
-          description:
-            "Automated data cleaning pipeline for messy customer data using Python Pandas. Handled missing values, duplicates, and outliers to prepare analysis-ready datasets.",
-          tags: ["Python", "Pandas", "Data Cleaning"],
+          id: "scholarship",
+          title: "Scholarship Tracker",
+          badge: "Scholarships",
+          githubUrl: siteConfig.github.url,
+          demoUrl: null,
         },
         {
-          id: "sql",
-          title: "SQL Analysis",
-          badge: "SQL",
-          description:
-            "Performed SQL analysis on sales database to identify customer segments, revenue by month, and cohort insights. Wrote complex joins and window functions for reporting.",
-          tags: ["SQL", "PostgreSQL", "Analytics"],
+          id: "debt",
+          title: "Debt Calculator",
+          badge: "Calculator",
+          githubUrl: siteConfig.github.url,
+          demoUrl: null,
         },
       ],
     },
@@ -219,30 +226,29 @@ export const content: Record<Lang, SiteContent> = {
     },
     projects: {
       title: "Projekte",
+      githubButton: "Auf GitHub ansehen",
+      demoButton: "Live-Demo",
       items: [
         {
-          id: "excel",
-          title: "Vertriebs-Dashboard in Excel",
-          badge: "Excel",
-          description:
-            "Interaktives Vertriebs-Dashboard zur Analyse regionaler Umsatztrends, Gewinnmargen und Top-Produkte mit Excel-Pivot und Diagrammen. Erkenntnisse zur Steigerung der Verkaufsleistung um 15 %.",
-          tags: ["Excel", "Pivot", "Analytics"],
+          id: "noc",
+          title: "Nepal-NOC-Datenanalyse",
+          badge: "Datenanalyse",
+          githubUrl: siteConfig.github.url,
+          demoUrl: null,
         },
         {
-          id: "python",
-          title: "Datenbereinigung mit Python",
-          badge: "Python",
-          description:
-            "Automatisierte Pipeline zur Bereinigung unstrukturierter Kundendaten mit Python Pandas. Fehlende Werte, Duplikate und Ausreißer behandelt, um analysebereite Datensätze zu erstellen.",
-          tags: ["Python", "Pandas", "Data Cleaning"],
+          id: "scholarship",
+          title: "Stipendien-Tracker",
+          badge: "Stipendien",
+          githubUrl: siteConfig.github.url,
+          demoUrl: null,
         },
         {
-          id: "sql",
-          title: "SQL-Analyse",
-          badge: "SQL",
-          description:
-            "SQL-Analyse einer Vertriebsdatenbank zur Ermittlung von Kundensegmenten, Monatsumsätzen und Kohorten-Erkenntnissen. Komplexe Joins und Fensterfunktionen für das Reporting geschrieben.",
-          tags: ["SQL", "PostgreSQL", "Analytics"],
+          id: "debt",
+          title: "Schuldenrechner",
+          badge: "Rechner",
+          githubUrl: siteConfig.github.url,
+          demoUrl: null,
         },
       ],
     },

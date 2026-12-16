@@ -49,6 +49,24 @@ describe("Language toggle content", () => {
       content.en.projects.items.map((p) => p.id),
     );
   });
+
+  it("shows the three requested homepage projects in order in both languages", () => {
+    expect(content.en.projects.items.map((project) => project.title)).toEqual([
+      "Nepal NOC Data Analysis",
+      "Scholarship Tracker",
+      "Debt Calculator",
+    ]);
+    expect(content.de.projects.items.map((project) => project.id)).toEqual(
+      content.en.projects.items.map((project) => project.id),
+    );
+  });
+
+  it("labels both project actions in English and German", () => {
+    expect(content.en.projects.githubButton).toBe("View on GitHub");
+    expect(content.en.projects.demoButton).toBe("Live Demo");
+    expect(content.de.projects.githubButton).toBe("Auf GitHub ansehen");
+    expect(content.de.projects.demoButton).toBe("Live-Demo");
+  });
 });
 
 describe("Europass CV", () => {
