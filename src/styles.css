@@ -16,6 +16,7 @@
 @theme inline {
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: "Barlow", system-ui, sans-serif;
+  --font-professional: "Inter", system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -58,6 +59,16 @@
   --color-ink: var(--ink);
   --color-icon-tile: var(--icon-tile);
 
+  /* Neutral palette for the staged professional redesign. */
+  --color-professional-white: var(--professional-white);
+  --color-professional-page: var(--professional-page);
+  --color-professional-surface: var(--professional-surface);
+  --color-professional-ink: var(--professional-ink);
+  --color-professional-muted: var(--professional-muted);
+  --color-professional-border: var(--professional-border);
+  --color-professional-accent: var(--professional-accent);
+  --color-professional-accent-soft: var(--professional-accent-soft);
+
   --shadow-card: var(--shadow-card);
   --shadow-lift: var(--shadow-lift);
 }
@@ -78,6 +89,15 @@
   --ink: oklch(0.249 0.031 162.6);
   --icon-tile: oklch(0.546 0.074 152.1);
 
+  /* Stage 1 foundation: neutral professional surfaces with existing green accents. */
+  --professional-white: oklch(1 0 0);
+  --professional-page: oklch(0.9816 0.0017 247.8);
+  --professional-surface: oklch(0.9632 0.0034 247.9);
+  --professional-ink: oklch(0.2289 0.0074 248.1);
+  --professional-muted: oklch(0.551 0.0234 264.4);
+  --professional-border: oklch(0.9078 0.007 247.9);
+  --professional-accent: var(--forest);
+  --professional-accent-soft: color-mix(in oklab, var(--forest) 8%, white);
 
   --background: var(--cream);
   --foreground: var(--ink);
