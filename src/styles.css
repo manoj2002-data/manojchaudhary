@@ -16,7 +16,7 @@
 @theme inline {
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: "Barlow", system-ui, sans-serif;
-  --font-professional: "Inter", system-ui, sans-serif;
+  --font-professional: var(--professional-font-family);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -88,6 +88,7 @@
   --sage-text: oklch(0.829 0.089 120.1);
   --ink: oklch(0.249 0.031 162.6);
   --icon-tile: oklch(0.546 0.074 152.1);
+  --professional-font-family: "Inter", system-ui, sans-serif;
 
   /* Stage 1 foundation: neutral professional surfaces with existing green accents. */
   --professional-white: oklch(1 0 0);
