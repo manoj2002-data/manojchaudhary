@@ -34,6 +34,7 @@ export interface ProjectPageItem {
   outcome: string;
   description: string;
   demoUrl?: string;
+  githubUrl?: string;
 }
 
 export interface TimelineItem {
@@ -54,11 +55,18 @@ export interface PagesContent {
   projects: {
     title: string;
     subtitle: string;
+    statusBadge: string;
+    liveStatusBadge: string;
     goalLabel: string;
     outcomeLabel: string;
     githubButton: string;
     demoButton: string;
+    liveDemoButton: string;
     demoSoon: string;
+    wipTitle: string;
+    wipMessage: string;
+    wipProfileButton: string;
+    wipCloseButton: string;
     noteBefore: string;
     noteAfter: string[];
     items: ProjectPageItem[];
@@ -141,13 +149,21 @@ export const pagesContent: Record<Lang, PagesContent> = {
     },
     projects: {
       title: "Projects",
-      subtitle: "Applied data analytics, BI dashboarding & research case studies",
+      subtitle: "Applied data analytics, BI dashboarding & research case studies (in progress)",
+      statusBadge: "In Progress",
+      liveStatusBadge: "Live",
       goalLabel: "Problem / Goal",
       outcomeLabel: "Key Outcome",
       githubButton: "GitHub Code",
-      demoButton: "Live Demo",
-      demoSoon: "Demo launching soon",
-      noteBefore: "All project repositories and reproducible notebooks are published on",
+      demoButton: "Coming Soon",
+      liveDemoButton: "Live Demo",
+      demoSoon: "This project is currently in active development",
+      wipTitle: "Work in Progress",
+      wipMessage:
+        "Work in Progress: This project is currently under active development. The source code and live demo will be uploaded to my GitHub soon!",
+      wipProfileButton: "Visit My GitHub Profile",
+      wipCloseButton: "Close",
+      noteBefore: "All project repositories and reproducible notebooks will be published on",
       noteAfter: ["Python", "SQL", "Power BI", "Streamlit"],
       items: [
         {
@@ -161,6 +177,8 @@ export const pagesContent: Record<Lang, PagesContent> = {
             "End-to-end regression pipeline with feature engineering, cross-validated error benchmarks (RMSE/MAE), and an interactive Streamlit estimator.",
           description:
             "Predictive analysis of residential rental prices across Pune neighborhoods using cleaned listing data.",
+          demoUrl: "https://huggingface.co/spaces/Manoj2058/pune-rent-prediction",
+          githubUrl: "https://github.com/manoj2002-data/pune-rent-prediction",
         },
         {
           id: "nepal-tourism",
@@ -173,6 +191,8 @@ export const pagesContent: Record<Lang, PagesContent> = {
             "Multi-page interactive Power BI dashboard with YoY seasonality KPIs, regional drill-downs, and automated refresh-ready tables.",
           description:
             "Interactive dashboard tracking seasonal visitor arrivals, trekking routes, and tourism revenue trends in Nepal.",
+          demoUrl: "https://huggingface.co/spaces/Manoj2058/NepalTourismDashboard",
+          githubUrl: "https://github.com/manoj2002-data/Nepal-Tourism-Dashboard",
         },
         {
           id: "daad-scholarship",
@@ -336,12 +356,20 @@ export const pagesContent: Record<Lang, PagesContent> = {
     },
     projects: {
       title: "Projekte",
-      subtitle: "Angewandte Datenanalyse, BI-Dashboards & Forschungsprojekte",
+      subtitle: "Angewandte Datenanalyse, BI-Dashboards & Forschungsprojekte (in Arbeit)",
+      statusBadge: "In Arbeit",
+      liveStatusBadge: "Live",
       goalLabel: "Problem / Ziel",
       outcomeLabel: "Ergebnis",
       githubButton: "GitHub-Code",
-      demoButton: "Live-Demo",
-      demoSoon: "Demo folgt in Kürze",
+      demoButton: "Demnächst verfügbar",
+      liveDemoButton: "Live-Demo",
+      demoSoon: "Dieses Projekt befindet sich derzeit in aktiver Entwicklung",
+      wipTitle: "In Arbeit",
+      wipMessage:
+        "In Arbeit: Dieses Projekt befindet sich derzeit in aktiver Entwicklung. Der Quellcode und die Live-Demo werden bald auf meinem GitHub hochgeladen!",
+      wipProfileButton: "Mein GitHub-Profil besuchen",
+      wipCloseButton: "Schließen",
       noteBefore: "Alle Repositories und reproduzierbaren Notebooks erscheinen auf",
       noteAfter: ["Python", "SQL", "Power BI", "Streamlit"],
       items: [
@@ -356,6 +384,8 @@ export const pagesContent: Record<Lang, PagesContent> = {
             "Regressions-Pipeline mit Feature Engineering, validierten Fehlerkennzahlen (RMSE/MAE) und interaktivem Streamlit-Rechner.",
           description:
             "Vorhersagemodell für Wohnungsmieten in verschiedenen Stadtteilen von Pune auf Basis bereinigter Daten.",
+          demoUrl: "https://huggingface.co/spaces/Manoj2058/pune-rent-prediction",
+          githubUrl: "https://github.com/manoj2002-data/pune-rent-prediction",
         },
         {
           id: "nepal-tourism",
@@ -368,6 +398,8 @@ export const pagesContent: Record<Lang, PagesContent> = {
             "Mehrseitiges Power-BI-Dashboard mit Jahresvergleichs-KPIs, Drill-Downs und automatisiert aufbereiteten Tabellen.",
           description:
             "Interaktives Dashboard zu saisonalen Besucherzahlen, Trekkingrouten und Tourismuseinnahmen in Nepal.",
+          demoUrl: "https://huggingface.co/spaces/Manoj2058/NepalTourismDashboard",
+          githubUrl: "https://github.com/manoj2002-data/Nepal-Tourism-Dashboard",
         },
         {
           id: "daad-scholarship",
