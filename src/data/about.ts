@@ -73,7 +73,10 @@ export const aboutContent: Record<Lang, AboutContent> = {
           icon: "graduation",
           strip: "BCA — 70% | 2024",
           heading: "Bachelor of Computer Applications",
-          lines: ["Dhangadhi, Nepal · 2024", "Focus: Computer Science, Database, Programming"],
+          lines: [
+            "RK University, Gujarat, India · 2024",
+            "Focus: Computer Science, Database, Programming",
+          ],
         },
         {
           icon: "document",
@@ -86,9 +89,12 @@ export const aboutContent: Record<Lang, AboutContent> = {
         },
         {
           icon: "certificate",
-          strip: "German B2",
-          heading: "Goethe Institut | 2025",
-          lines: ["Goethe-Zertifikat B2 · Pune, India", "Certified German Language Proficiency · B2 Level"],
+          strip: "Lok Sewa Aayog Preparation",
+          heading: "Nepal Public Service Commission | 2025",
+          lines: [
+            "Nepal",
+            "Technical Exam Preparation · Computer Fundamentals, Database Management & IT Systems",
+          ],
         },
       ],
     },
@@ -174,7 +180,10 @@ export const aboutContent: Record<Lang, AboutContent> = {
           icon: "graduation",
           strip: "BCA — 70 % | 2024",
           heading: "Bachelor of Computer Applications",
-          lines: ["Dhangadhi, Nepal · 2024", "Schwerpunkt: Informatik, Datenbanken, Programmierung"],
+          lines: [
+            "RK University, Gujarat, Indien · 2024",
+            "Schwerpunkt: Informatik, Datenbanken, Programmierung",
+          ],
         },
         {
           icon: "document",
@@ -187,9 +196,12 @@ export const aboutContent: Record<Lang, AboutContent> = {
         },
         {
           icon: "certificate",
-          strip: "Deutsch B2",
-          heading: "Goethe-Institut | 2025",
-          lines: ["Goethe-Zertifikat B2 · Pune, Indien", "Zertifizierte Deutschkenntnisse · Niveau B2"],
+          strip: "Lok-Sewa-Aayog-Vorbereitung",
+          heading: "Nepal Public Service Commission | 2025",
+          lines: [
+            "Nepal",
+            "Technische Prüfungsvorbereitung · Computergrundlagen, Datenbankmanagement & IT-Systeme",
+          ],
         },
       ],
     },
