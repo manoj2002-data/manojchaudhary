@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  EUROPASS CV CONTENT — edit the CV texts here (English + German).
+ *  ATS-FRIENDLY EUROPEAN CV CONTENT (English + German)
  *  Work bullets come from src/data/about.ts and projects from
- *  src/data/pages.ts, so the CV always matches the rest of the site.
+ *  src/data/pages.ts, so the CV stays aligned with the site.
  *  Contact details come from `siteConfig` in src/data/portfolio.ts.
  * ============================================================
  */
@@ -21,152 +21,183 @@ export interface CvContent {
   download: string;
   downloadHint: string;
   headline: string;
-  labels: { address: string; phone: string; email: string; nationality: string; github: string };
+  labels: {
+    address: string;
+    phone: string;
+    email: string;
+    nationality: string;
+    github: string;
+    linkedin: string;
+  };
   address: string;
   nationality: string;
   sections: {
     about: string;
     work: string;
     education: string;
-    languages: string;
     digital: string;
+    languages: string;
     projects: string;
   };
   about: string;
   work: Omit<CvEntry, "details">;
   education: CvEntry[];
-  languages: {
-    motherTongueLabel: string;
-    motherTongue: string;
-    otherLabel: string;
-    items: { name: string; level: string; note?: string }[];
-  };
   digital: { group: string; items: string }[];
+  languages: {
+    items: { name: string; level: string }[];
+  };
   projectsNote: string;
 }
 
 export const cvContent: Record<Lang, CvContent> = {
   en: {
-    docLabel: "Europass Curriculum Vitae",
+    docLabel: "Curriculum Vitae",
     back: "Back to home",
-    download: "Download PDF",
-    downloadHint: "Opens the print window — choose “Save as PDF”.",
-    headline: "Data Analyst • Applicant for Ausbildung Fachinformatiker Daten- und Prozessanalyse (Class of 2028)",
-    labels: { address: "Address", phone: "Phone / WhatsApp", email: "Email", nationality: "Nationality", github: "GitHub" },
+    download: "Download / Print PDF",
+    downloadHint: "Opens the print dialog — choose “Save as PDF” with A4 paper size.",
+    headline: "Data Analyst | Aspiring M.Sc. Data Science & Analytics Candidate",
+    labels: {
+      address: "Location",
+      phone: "Phone",
+      email: "Email",
+      nationality: "Nationality",
+      github: "GitHub",
+      linkedin: "LinkedIn",
+    },
     address: "Pune, India",
     nationality: "Nepali",
     sections: {
-      about: "About me",
-      work: "Work experience",
-      education: "Education and training",
-      languages: "Language skills",
-      digital: "Digital skills",
-      projects: "Projects",
+      about: "Professional Profile",
+      work: "Work Experience",
+      education: "Education & Qualifications",
+      digital: "Technical Skills",
+      languages: "Languages (CEFR Standard)",
+      projects: "Key Data Projects",
     },
     about:
-      "Data Analyst from Dhangadhi, Nepal, now based in Pune, India. BCA graduate currently studying for an MCA, with German at B2 level (Goethe-Zertifikat). Preparing for the Ausbildung Fachinformatiker für Daten- und Prozessanalyse in Germany, Class of 2028, with hands-on experience in Excel reporting from my family's retail business.",
+      "Detail-oriented Data Analyst with a Bachelor of Computer Applications (BCA) degree and ongoing Master of Computer Applications (MCA) studies. Skilled in Python, SQL, Power BI, and Excel for data cleaning, ETL, statistical analysis, and interactive reporting. Experienced in digitizing retail operations and reducing manual reporting errors by 30%. Currently building German language foundations (A1 in progress) while targeting European Master's programs and international data analytics roles.",
     work: {
       period: "2024 – 2025",
       title: "Family Business Operations — Operations & Data Support",
-      place: "Family retail business · Dhangadhi, Nepal",
+      place: "Family Retail Business, Dhangadhi, Nepal",
     },
     education: [
       {
-        period: "2026 – 2028 (ongoing)",
-        title: "Master of Computer Applications (MCA)",
+        period: "2025 – Present",
+        title: "Master of Computer Applications (MCA) — Ongoing",
         place: "Sikkim Manipal University",
         details: ["SGPA 7.0", "Focus: Data Science, Analytics, Machine Learning"],
       },
       {
         period: "2025",
-        title: "Goethe-Zertifikat B2 (German)",
-        place: "Goethe-Institut · Pune, India",
-        details: ["Certified German language proficiency at B2 level"],
+        title: "Lok Sewa Aayog (Public Service Commission) Technical Exam Preparation",
+        place: "Nepal",
+        details: [
+          "Focused technical preparation for government IT and Computer Officer roles — computer architecture, database management, networking, and administrative systems",
+        ],
       },
       {
         period: "2024",
         title: "Bachelor of Computer Applications (BCA)",
-        place: "Dhangadhi, Nepal",
-        details: ["Final grade: 70%", "Focus: Computer Science, Database, Programming"],
+        place: "Rajkot, Gujarat, India",
+        details: ["Final Grade: 70%", "Focus: Computer Science, Database Management, Programming"],
+      },
+    ],
+    digital: [
+      {
+        group: "Programming & Databases",
+        items: "Python (Pandas, Scikit-learn, automation), SQL (queries, joins, data modeling)",
+      },
+      {
+        group: "BI & Analytics",
+        items:
+          "Power BI (dashboards, DAX), Excel (pivot tables, dashboards, VLOOKUP), ETL, Data Cleaning & Preparation, Validation, Quality Assurance",
       },
     ],
     languages: {
-      motherTongueLabel: "Mother tongue",
-      motherTongue: "Nepali",
-      otherLabel: "Other languages",
       items: [
-        { name: "German", level: "B2", note: "Goethe-Zertifikat B2 (2025)" },
-        { name: "English", level: "Fluent" },
-        { name: "Hindi", level: "Fluent" },
+        { name: "Nepali", level: "Native / C2" },
+        { name: "English", level: "Fluent / C1" },
+        { name: "Hindi", level: "Fluent / C1" },
+        { name: "German", level: "Beginner / A1 (In Progress)" },
       ],
     },
-    digital: [
-      { group: "Data analysis", items: "Python (Pandas, automation) • SQL (queries, joins, data modeling)" },
-      { group: "Reporting & visualization", items: "Excel (pivot tables, dashboards, VLOOKUP) • Power BI (dashboards, DAX)" },
-      { group: "Analytics", items: "Data cleaning, ETL, insights and reporting" },
-    ],
-    projectsNote: "Upcoming portfolio projects — code at",
+    projectsNote: "Source code and reproducible analysis published at",
   },
 
   de: {
-    docLabel: "Europass-Lebenslauf",
+    docLabel: "Lebenslauf",
     back: "Zur Startseite",
-    download: "Als PDF herunterladen",
-    downloadHint: "Öffnet das Druckfenster — „Als PDF speichern“ wählen.",
-    headline: "Datenanalyst • Bewerber für die Ausbildung Fachinformatiker Daten- und Prozessanalyse (Jahrgang 2028)",
-    labels: { address: "Adresse", phone: "Telefon / WhatsApp", email: "E-Mail", nationality: "Staatsangehörigkeit", github: "GitHub" },
+    download: "PDF herunterladen / drucken",
+    downloadHint: "Öffnet den Druckdialog — „Als PDF speichern“ im Format A4 wählen.",
+    headline: "Datenanalyst | Angehender M.Sc. Data Science & Analytics Kandidat",
+    labels: {
+      address: "Standort",
+      phone: "Telefon",
+      email: "E-Mail",
+      nationality: "Staatsangehörigkeit",
+      github: "GitHub",
+      linkedin: "LinkedIn",
+    },
     address: "Pune, Indien",
     nationality: "Nepalesisch",
     sections: {
-      about: "Über mich",
+      about: "Kurzprofil",
       work: "Berufserfahrung",
-      education: "Schul- und Berufsbildung",
-      languages: "Sprachkenntnisse",
-      digital: "Digitale Kompetenzen",
-      projects: "Projekte",
+      education: "Ausbildung & Qualifikationen",
+      digital: "Technische Kenntnisse",
+      languages: "Sprachkenntnisse (GER-Standard)",
+      projects: "Ausgewählte Datenprojekte",
     },
     about:
-      "Datenanalyst aus Dhangadhi, Nepal, derzeit wohnhaft in Pune, Indien. BCA-Absolvent, aktuell im MCA-Studium, mit Deutschkenntnissen auf B2-Niveau (Goethe-Zertifikat). Ich bereite mich auf die Ausbildung zum Fachinformatiker für Daten- und Prozessanalyse in Deutschland (Jahrgang 2028) vor und bringe praktische Erfahrung mit Excel-Berichten aus dem Einzelhandel meiner Familie mit.",
+      "Sorgfältiger Datenanalyst mit Abschluss in Bachelor of Computer Applications (BCA) und laufendem Masterstudium (MCA). Versiert in Python, SQL, Power BI und Excel für Datenbereinigung, ETL, statistische Analysen und interaktives Reporting. Erfahrung in der Digitalisierung von Einzelhandelsprozessen mit einer Reduzierung manueller Erfassungsfehler um 30 %. Derzeit im Aufbau von Deutschkenntnissen (A1 laufend) mit Fokus auf europäische Masterprogramme und internationale Datenanalyse-Rollen.",
     work: {
       period: "2024 – 2025",
       title: "Mitarbeit im Familienunternehmen — Betrieb & Datenunterstützung",
-      place: "Familiärer Einzelhandel · Dhangadhi, Nepal",
+      place: "Familiärer Einzelhandel, Dhangadhi, Nepal",
     },
     education: [
       {
-        period: "2026 – 2028 (laufend)",
-        title: "Master of Computer Applications (MCA)",
+        period: "2025 – Heute",
+        title: "Master of Computer Applications (MCA) — Laufend",
         place: "Sikkim Manipal University",
         details: ["SGPA 7,0", "Schwerpunkt: Data Science, Analytics, Machine Learning"],
       },
       {
         period: "2025",
-        title: "Goethe-Zertifikat B2 (Deutsch)",
-        place: "Goethe-Institut · Pune, Indien",
-        details: ["Zertifizierte Deutschkenntnisse auf Niveau B2"],
+        title: "Vorbereitung auf die Lok-Sewa-Aayog-Prüfung (Public Service Commission)",
+        place: "Nepal",
+        details: [
+          "Technische Vorbereitung auf staatliche IT- und Computer-Officer-Stellen — Rechnerarchitektur, Datenbankmanagement, Netzwerke und Verwaltungssysteme",
+        ],
       },
       {
         period: "2024",
         title: "Bachelor of Computer Applications (BCA)",
-        place: "Dhangadhi, Nepal",
+        place: "Rajkot, Gujarat, Indien",
         details: ["Abschlussnote: 70 %", "Schwerpunkt: Informatik, Datenbanken, Programmierung"],
       },
     ],
+    digital: [
+      {
+        group: "Programmierung & Datenbanken",
+        items:
+          "Python (Pandas, Scikit-learn, Automatisierung), SQL (Abfragen, Joins, Datenmodellierung)",
+      },
+      {
+        group: "BI & Analytik",
+        items:
+          "Power BI (Dashboards, DAX), Excel (Pivot-Tabellen, Dashboards, SVERWEIS), ETL, Datenbereinigung & -aufbereitung, Validierung, Qualitätssicherung",
+      },
+    ],
     languages: {
-      motherTongueLabel: "Muttersprache",
-      motherTongue: "Nepali",
-      otherLabel: "Weitere Sprachen",
       items: [
-        { name: "Deutsch", level: "B2", note: "Goethe-Zertifikat B2 (2025)" },
-        { name: "Englisch", level: "Fließend" },
-        { name: "Hindi", level: "Fließend" },
+        { name: "Nepali", level: "Muttersprache / C2" },
+        { name: "Englisch", level: "Fließend / C1" },
+        { name: "Hindi", level: "Fließend / C1" },
+        { name: "Deutsch", level: "Anfänger / A1 (laufend)" },
       ],
     },
-    digital: [
-      { group: "Datenanalyse", items: "Python (Pandas, Automatisierung) • SQL (Abfragen, Joins, Datenmodellierung)" },
-      { group: "Reporting & Visualisierung", items: "Excel (Pivot-Tabellen, Dashboards, SVERWEIS) • Power BI (Dashboards, DAX)" },
-      { group: "Analytik", items: "Datenbereinigung, ETL, Erkenntnisse und Reporting" },
-    ],
-    projectsNote: "Geplante Portfolio-Projekte — Code auf",
+    projectsNote: "Quellcode und reproduzierbare Analysen verfügbar unter",
   },
 };

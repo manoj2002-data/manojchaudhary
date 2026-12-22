@@ -43,6 +43,17 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    // After edits/restarts with HMR disabled, TanStack's lazy route imports can fail once against stale cache.
+    const message = error instanceof Error ? error.message : String(error);
+    if (
+      /Failed to fetch dynamically imported module|Importing a module script failed/i.test(message)
+    ) {
+      const key = "tsr-dynamic-import-reload";
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, "1");
+        window.location.reload();
+      }
+    }
   }, [error]);
 
   return (
@@ -129,6 +140,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    sessionStorage.removeItem("tsr-dynamic-import-reload");
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

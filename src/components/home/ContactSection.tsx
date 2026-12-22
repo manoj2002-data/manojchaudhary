@@ -41,7 +41,7 @@ export function ContactSection() {
   const form = pc.form;
   const whatsapp = buildWhatsAppLink(siteConfig.whatsappNumber, siteConfig.whatsappMessage);
   return (
-    <section className="bg-ivory px-5 py-12 lg:px-10">
+    <section id="contact" className="scroll-mt-20 bg-ivory px-5 py-12 lg:px-10">
       <h2 className="text-center text-3xl font-semibold text-forest-deep md:text-4xl">
         {t.contact.title}
       </h2>

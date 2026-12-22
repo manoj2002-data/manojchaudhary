@@ -1,13 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { FileText } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 
-import { GermanFlag, WhatsAppIcon } from "@/components/icons";
-import { buildWhatsAppLink, siteConfig } from "@/data/portfolio";
+import { siteConfig } from "@/data/portfolio";
 import { useLanguage } from "@/lib/language";
 
 export function Hero() {
   const { t } = useLanguage();
-  const whatsapp = buildWhatsAppLink(siteConfig.whatsappNumber, siteConfig.whatsappMessage);
 
   return (
     <section className="geo-pattern relative overflow-hidden bg-forest">
@@ -22,19 +20,22 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 py-14 sm:py-16 lg:min-h-[470px] lg:px-10 lg:py-20">
-        <div className="max-w-3xl animate-in fade-in slide-in-from-bottom-3 duration-700">
+        <div className="max-w-2xl animate-in fade-in slide-in-from-bottom-3 duration-700">
           <h1 className="font-display text-5xl leading-none font-semibold text-gold sm:text-6xl lg:text-7xl">
             {siteConfig.name}
           </h1>
-          <p className="mt-3 flex flex-wrap items-center gap-x-3 text-2xl font-medium text-sage-text sm:text-3xl">
+          <p className="mt-3 max-w-xl break-words text-xl leading-snug font-medium text-sage-text sm:text-2xl">
             <span>{t.hero.subtitleRole}</span>
-            <span className="h-7 w-px bg-gold/50" aria-hidden="true" />
+            <span className="mx-2.5 text-gold/60" aria-hidden="true">
+              |
+            </span>
             <span>{t.hero.subtitlePlace}</span>
           </p>
-          <p className="mt-3 text-lg font-medium text-cream sm:text-xl">{t.hero.description}</p>
-          <p className="mt-3 flex items-center gap-2.5 text-lg font-semibold text-gold sm:text-xl">
+          <p className="mt-3 max-w-xl break-words text-lg leading-relaxed font-medium text-cream sm:text-xl">
+            {t.hero.description}
+          </p>
+          <p className="mt-3 max-w-xl break-words text-lg leading-snug font-semibold text-gold sm:text-xl">
             {t.hero.location}
-            <GermanFlag className="h-4 w-auto rounded-[2px]" />
           </p>
 
           <div className="mt-7 flex flex-wrap gap-4">
@@ -46,12 +47,10 @@ export function Hero() {
               {t.hero.viewCv}
             </Link>
             <a
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#contact"
               className="inline-flex items-center gap-3 rounded-md border border-gold/70 px-7 py-3 text-lg font-semibold text-gold-light transition-all hover:-translate-y-0.5 hover:bg-gold/10"
             >
-              <WhatsAppIcon />
+              <Mail className="size-5" />
               {t.hero.hireMe}
             </a>
           </div>

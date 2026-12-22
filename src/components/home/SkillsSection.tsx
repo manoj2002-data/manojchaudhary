@@ -1,4 +1,4 @@
-import { BookOpenText, ChartColumnIncreasing, Database, FileSpreadsheet } from "lucide-react";
+import { ChartColumnIncreasing, Database, FileSpreadsheet, ShieldCheck } from "lucide-react";
 import type { ComponentType } from "react";
 
 import { PowerBiIcon, PythonIcon } from "@/components/icons";
@@ -11,7 +11,7 @@ const skillIcons: Record<SkillId, ComponentType<{ className?: string; strokeWidt
   sql: Database,
   excel: FileSpreadsheet,
   powerbi: PowerBiIcon,
-  german: BookOpenText,
+  german: ShieldCheck,
   analytics: ChartColumnIncreasing,
 };
 

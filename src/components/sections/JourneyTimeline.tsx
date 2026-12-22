@@ -1,4 +1,5 @@
-import { GermanFlag } from "@/components/icons";
+import { Globe } from "lucide-react";
+
 import { Reveal } from "@/components/Reveal";
 import { pagesContent } from "@/data/pages";
 import { useLanguage } from "@/lib/language";
@@ -18,9 +19,9 @@ export function JourneyTimeline() {
             <Reveal
               delay={i * 90}
               className={cn(
-                "grid grid-cols-[5.5rem_1.5rem_1fr] items-center gap-x-3 px-4 py-3.5 sm:grid-cols-[7rem_2rem_1fr] sm:px-6",
+                "grid grid-cols-[5.5rem_1.5rem_1fr] items-center gap-x-3 px-4 py-4 sm:grid-cols-[7.5rem_2rem_1fr] sm:px-6",
                 i > 0 && "border-t border-gold/15",
-                item.goal && "bg-gradient-to-r from-gold-deep via-gold to-gold-light",
+                item.goal && "bg-gradient-to-r from-gold-deep via-gold to-gold-light py-5",
               )}
             >
               <span
@@ -34,7 +35,7 @@ export function JourneyTimeline() {
               <span className="relative flex h-full items-center justify-center" aria-hidden="true">
                 <span
                   className={cn(
-                    "absolute inset-y-[-0.9rem] w-px",
+                    "absolute inset-y-[-1rem] w-px",
                     item.goal ? "bg-forest-deep/40" : "bg-gold/50",
                   )}
                 />
@@ -67,13 +68,23 @@ export function JourneyTimeline() {
                     </span>
                   )}
                 </p>
+                {item.subtitle && (
+                  <p
+                    className={cn(
+                      "mt-1 flex items-center gap-1.5 text-sm font-semibold sm:text-base",
+                      item.goal ? "text-forest-deep" : "text-cream/95",
+                    )}
+                  >
+                    {item.goal && <Globe className="size-4 shrink-0" aria-hidden="true" />}
+                    <span>{item.subtitle}</span>
+                  </p>
+                )}
                 <p
                   className={cn(
-                    "mt-0.5 flex items-center gap-2 text-sm sm:text-base",
-                    item.goal ? "font-medium text-forest-deep/85" : "text-sage-text",
+                    "mt-1 text-sm leading-relaxed sm:text-base",
+                    item.goal ? "font-medium text-forest-deep/90" : "text-sage-text",
                   )}
                 >
-                  {item.goal && <GermanFlag className="h-3.5 w-auto rounded-[1px]" />}
                   {item.detail}
                 </p>
               </div>

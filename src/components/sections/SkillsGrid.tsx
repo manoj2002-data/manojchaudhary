@@ -1,4 +1,4 @@
-import { ChartColumnIncreasing, Database, FileSpreadsheet, GraduationCap } from "lucide-react";
+import { ChartColumnIncreasing, Database, FileSpreadsheet, ShieldCheck } from "lucide-react";
 import type { ComponentType } from "react";
 
 import { PowerBiIcon, PythonIcon } from "@/components/icons";
@@ -14,7 +14,7 @@ const icons: Record<SkillId, ComponentType<{ className?: string; strokeWidth?: n
   sql: Database,
   excel: FileSpreadsheet,
   powerbi: PowerBiIcon,
-  german: GraduationCap,
+  german: ShieldCheck,
   analytics: ChartColumnIncreasing,
 };
 

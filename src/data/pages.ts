@@ -29,13 +29,18 @@ export interface ProjectPageItem {
   date: string;
   title: string;
   tech: string;
+  tags: string[];
+  goal: string;
+  outcome: string;
   description: string;
+  demoUrl?: string;
 }
 
 export interface TimelineItem {
   year: string;
   title: string;
   place?: string;
+  subtitle?: string;
   detail: string;
   goal?: boolean;
 }
@@ -49,8 +54,11 @@ export interface PagesContent {
   projects: {
     title: string;
     subtitle: string;
+    goalLabel: string;
+    outcomeLabel: string;
     githubButton: string;
     demoButton: string;
+    demoSoon: string;
     noteBefore: string;
     noteAfter: string[];
     items: ProjectPageItem[];
@@ -121,8 +129,8 @@ export const pagesContent: Record<Lang, PagesContent> = {
         },
         {
           id: "german",
-          title: "German B2",
-          tags: ["Goethe B2 Certified", "Business Ready"],
+          title: "Data Cleaning & Prep",
+          tags: ["Wrangling", "Validation", "Quality Assurance"],
         },
         {
           id: "analytics",
@@ -133,17 +141,24 @@ export const pagesContent: Record<Lang, PagesContent> = {
     },
     projects: {
       title: "Projects",
-      subtitle: "Upcoming data analytics & visualization portfolio",
-      githubButton: "View on GitHub",
-      demoButton: "Coming soon",
-      noteBefore: "All upcoming code repositories will be published on",
-      noteAfter: ["Python", "SQL", "Excel", "Power BI"],
+      subtitle: "Applied data analytics, BI dashboarding & research case studies",
+      goalLabel: "Problem / Goal",
+      outcomeLabel: "Key Outcome",
+      githubButton: "GitHub Code",
+      demoButton: "Live Demo",
+      demoSoon: "Demo launching soon",
+      noteBefore: "All project repositories and reproducible notebooks are published on",
+      noteAfter: ["Python", "SQL", "Power BI", "Streamlit"],
       items: [
         {
           id: "pune-rent",
           date: "Dec 2026",
           title: "Pune Rent Prediction",
-          tech: "Python • Pandas • Regression",
+          tech: "Python • Pandas • Streamlit • Regression",
+          tags: ["Python", "Pandas", "Scikit-learn", "Streamlit"],
+          goal: "Help renters and analysts estimate fair monthly apartment rent across Pune neighborhoods from noisy listing data.",
+          outcome:
+            "End-to-end regression pipeline with feature engineering, cross-validated error benchmarks (RMSE/MAE), and an interactive Streamlit estimator.",
           description:
             "Predictive analysis of residential rental prices across Pune neighborhoods using cleaned listing data.",
         },
@@ -152,6 +167,10 @@ export const pagesContent: Record<Lang, PagesContent> = {
           date: "Jan 2027",
           title: "Nepal Tourism Dashboard",
           tech: "Power BI • DAX • Excel",
+          tags: ["Power BI", "DAX", "Excel", "SQL"],
+          goal: "Track seasonal international arrivals, trekking demand, and regional tourism revenue in one decision-ready view.",
+          outcome:
+            "Multi-page interactive Power BI dashboard with YoY seasonality KPIs, regional drill-downs, and automated refresh-ready tables.",
           description:
             "Interactive dashboard tracking seasonal visitor arrivals, trekking routes, and tourism revenue trends in Nepal.",
         },
@@ -160,6 +179,10 @@ export const pagesContent: Record<Lang, PagesContent> = {
           date: "Feb 2027",
           title: "DAAD Scholarship Analysis",
           tech: "SQL • Python • Visualization",
+          tags: ["SQL", "Python", "Pandas", "Power BI"],
+          goal: "Structure fragmented eligibility criteria, deadlines, and funding categories across German scholarship programs for applicants.",
+          outcome:
+            "Queryable SQL database and visual filter matrix comparing degree tracks, stipends, and application timelines.",
           description:
             "Exploratory analysis of eligibility criteria, deadlines, and funding categories across German scholarship programs.",
         },
@@ -167,7 +190,11 @@ export const pagesContent: Record<Lang, PagesContent> = {
           id: "blocked-account",
           date: "March 2027",
           title: "Germany Blocked Account Cost Calculator",
-          tech: "Excel • Power BI • Modeling",
+          tech: "Excel • Power BI • Streamlit",
+          tags: ["Excel", "Power BI", "Python", "Streamlit"],
+          goal: "Give international students clear visibility into living expenses, monthly payouts, and FX sensitivity before relocating.",
+          outcome:
+            "Dynamic scenario calculator modeling deposit requirements, monthly cash flow, and currency conversion buffers.",
           description:
             "Interactive cost breakdown comparing living expenses, monthly payouts, and currency conversion scenarios.",
         },
@@ -176,6 +203,10 @@ export const pagesContent: Record<Lang, PagesContent> = {
           date: "March 2027",
           title: "Public Transport Analysis of Germany",
           tech: "SQL • Python • Power BI",
+          tags: ["SQL", "Python", "Power BI", "ETL"],
+          goal: "Evaluate punctuality trends, regional connectivity gaps, and ridership patterns across German public transit networks.",
+          outcome:
+            "Reproducible ETL workflow and comparative KPI scorecard highlighting delay hotspots and peak-hour bottlenecks.",
           description:
             "Data-driven look at punctuality, regional connectivity, and ridership patterns across German transit networks.",
         },
@@ -183,7 +214,11 @@ export const pagesContent: Record<Lang, PagesContent> = {
           id: "nepali-students",
           date: "March 2027",
           title: "Nepali Students in Germany Sentiment",
-          tech: "Python • NLP • Reporting",
+          tech: "Python • NLP • Streamlit",
+          tags: ["Python", "NLP", "Pandas", "Streamlit"],
+          goal: "Synthesize qualitative experiences, common challenges, and practical advice shared by Nepali students studying in Germany.",
+          outcome:
+            "Topic-clustered sentiment report and interactive keyword explorer turning unstructured posts into structured guidance.",
           description:
             "Sentiment and topic analysis highlighting common experiences, challenges, and advice from Nepali students in Germany.",
         },
@@ -191,51 +226,55 @@ export const pagesContent: Record<Lang, PagesContent> = {
     },
     timeline: {
       title: "My Journey",
-      subtitle: "From Dhangadhi, Nepal to Ausbildung in Germany",
+      subtitle: "From Dhangadhi, Nepal to European higher studies & global data analytics",
       items: [
         {
           year: "2024",
           title: "Bachelor of Computer Applications (BCA)",
-          place: "Dhangadhi, Nepal",
+          place: "Rajkot, Gujarat, India",
           detail: "Graduated with 70% — focus on computer science, databases, and programming",
         },
         {
           year: "2024–2025",
           title: "Family Business Operations",
           place: "Dhangadhi, Nepal",
-          detail: "Operations, inventory tracking, and Excel reporting support for family retail business",
+          detail:
+            "Financial record digitization, inventory tracking, sales trend analysis, and Excel reporting — cutting manual errors by 30%",
         },
         {
           year: "2025",
-          title: "Goethe-Zertifikat B2 (German)",
-          place: "Goethe-Institut · Pune, India",
-          detail: "Certified German proficiency at B2 level for work and training in Germany",
+          title: "Lok Sewa Aayog (Public Service Commission) Exam Preparation",
+          place: "Nepal",
+          detail:
+            "Focused technical preparation for government IT and Computer Officer roles—strengthening core fundamentals in computer architecture, database management, networking, and administrative systems",
+        },
+        {
+          year: "2025–2026",
+          title: "Technical Upskilling & MCA Foundation",
+          place: "Sikkim Manipal University · Remote",
+          detail:
+            "Applied analytics growth in Python, SQL, Power BI, and graduate coursework in data science and machine learning",
         },
         {
           year: "2026",
-          title: "Master of Computer Applications (MCA)",
-          place: "Sikkim Manipal University",
-          detail: "Ongoing (2026–2028) — focus on data science, analytics, and machine learning",
-        },
-        {
-          year: "2028",
-          title: "Ausbildung Fachinformatiker Daten- und Prozessanalyse",
-          place: "Germany",
-          detail: "Goal: Class of 2028 in Germany",
+          title: "European Higher Studies & Global Data Analytics",
+          subtitle: "Targeting Master's Programs, Scholarships & International Data Roles",
+          detail:
+            "Pursuing advanced graduate studies in Europe while delivering data analytics, BI dashboarding, and freelance consulting projects.",
           goal: true,
         },
       ],
     },
     contact: {
       title: "Contact Me",
-      subtitle: "Open to Ausbildung opportunities for Class of 2028",
+      subtitle: "Open to Data Science & Analytics Master's and Global Data Opportunities",
       location: "Location",
       email: "Email",
       phone: "Phone / WhatsApp",
       whatsappText: "Chat on WhatsApp",
       github: "GitHub",
       linkedin: "LinkedIn",
-      availability: "Available for Ausbildung Germany 2028",
+      availability: "Available for Data Analytics Opportunities",
       emailSubject: "Inquiry from Portfolio — Manoj Chaudhary",
       sendMessage: "Send Message",
       form: {
@@ -285,8 +324,8 @@ export const pagesContent: Record<Lang, PagesContent> = {
         },
         {
           id: "german",
-          title: "Deutsch B2",
-          tags: ["Goethe-Zertifikat B2", "Berufstauglich"],
+          title: "Datenbereinigung & -aufbereitung",
+          tags: ["Wrangling", "Validierung", "Qualitätssicherung"],
         },
         {
           id: "analytics",
@@ -297,17 +336,24 @@ export const pagesContent: Record<Lang, PagesContent> = {
     },
     projects: {
       title: "Projekte",
-      subtitle: "Geplantes Portfolio für Datenanalyse & Visualisierung",
-      githubButton: "Auf GitHub ansehen",
-      demoButton: "Demnächst",
-      noteBefore: "Alle kommenden Repositories erscheinen auf",
-      noteAfter: ["Python", "SQL", "Excel", "Power BI"],
+      subtitle: "Angewandte Datenanalyse, BI-Dashboards & Forschungsprojekte",
+      goalLabel: "Problem / Ziel",
+      outcomeLabel: "Ergebnis",
+      githubButton: "GitHub-Code",
+      demoButton: "Live-Demo",
+      demoSoon: "Demo folgt in Kürze",
+      noteBefore: "Alle Repositories und reproduzierbaren Notebooks erscheinen auf",
+      noteAfter: ["Python", "SQL", "Power BI", "Streamlit"],
       items: [
         {
           id: "pune-rent",
           date: "Dez 2026",
           title: "Mietpreisprognose Pune",
-          tech: "Python • Pandas • Regression",
+          tech: "Python • Pandas • Streamlit • Regression",
+          tags: ["Python", "Pandas", "Scikit-learn", "Streamlit"],
+          goal: "Monatliche Wohnungsmieten in verschiedenen Stadtteilen von Pune aus unbereinigten Inseratsdaten realistisch schätzen.",
+          outcome:
+            "Regressions-Pipeline mit Feature Engineering, validierten Fehlerkennzahlen (RMSE/MAE) und interaktivem Streamlit-Rechner.",
           description:
             "Vorhersagemodell für Wohnungsmieten in verschiedenen Stadtteilen von Pune auf Basis bereinigter Daten.",
         },
@@ -316,6 +362,10 @@ export const pagesContent: Record<Lang, PagesContent> = {
           date: "Jan 2027",
           title: "Nepal-Tourismus-Dashboard",
           tech: "Power BI • DAX • Excel",
+          tags: ["Power BI", "DAX", "Excel", "SQL"],
+          goal: "Saisonale Besucherzahlen, Trekkingnachfrage und regionale Tourismuseinnahmen zentral auswerten.",
+          outcome:
+            "Mehrseitiges Power-BI-Dashboard mit Jahresvergleichs-KPIs, Drill-Downs und automatisiert aufbereiteten Tabellen.",
           description:
             "Interaktives Dashboard zu saisonalen Besucherzahlen, Trekkingrouten und Tourismuseinnahmen in Nepal.",
         },
@@ -324,6 +374,10 @@ export const pagesContent: Record<Lang, PagesContent> = {
           date: "Feb 2027",
           title: "DAAD-Stipendienanalyse",
           tech: "SQL • Python • Visualisierung",
+          tags: ["SQL", "Python", "Pandas", "Power BI"],
+          goal: "Voraussetzungen, Fristen und Förderkategorien deutscher Stipendienprogramme strukturiert vergleichbar machen.",
+          outcome:
+            "Abfragbare SQL-Datenbank und visuelle Filtermatrix zum Vergleich von Studiengängen, Fördersätzen und Fristen.",
           description:
             "Auswertung von Voraussetzungen, Fristen und Förderkategorien deutscher Stipendienprogramme.",
         },
@@ -331,7 +385,11 @@ export const pagesContent: Record<Lang, PagesContent> = {
           id: "blocked-account",
           date: "März 2027",
           title: "Sperrkonto-Kostenrechner Deutschland",
-          tech: "Excel • Power BI • Modellierung",
+          tech: "Excel • Power BI • Streamlit",
+          tags: ["Excel", "Power BI", "Python", "Streamlit"],
+          goal: "Internationalen Studierenden transparente Szenarien zu Lebenshaltungskosten, Auszahlungen und Wechselkursen bieten.",
+          outcome:
+            "Dynamischer Szenariorechner für Einzahlungsbeträge, monatlichen Cashflow und Währungspuffer.",
           description:
             "Interaktiver Kostenvergleich für Lebenshaltungskosten, monatliche Auszahlungen und Wechselkurse.",
         },
@@ -340,6 +398,10 @@ export const pagesContent: Record<Lang, PagesContent> = {
           date: "März 2027",
           title: "ÖPNV-Analyse Deutschland",
           tech: "SQL • Python • Power BI",
+          tags: ["SQL", "Python", "Power BI", "ETL"],
+          goal: "Pünktlichkeit, regionale Anbindung und Fahrgastzahlen im deutschen Nahverkehr datenbasiert bewerten.",
+          outcome:
+            "Reproduzierbarer ETL-Workflow und KPI-Scorecard zur Identifikation von Verspätungsschwerpunkten.",
           description:
             "Datengetriebene Analyse von Pünktlichkeit, Verbindungen und Fahrgastzahlen im deutschen Nahverkehr.",
         },
@@ -347,7 +409,11 @@ export const pagesContent: Record<Lang, PagesContent> = {
           id: "nepali-students",
           date: "März 2027",
           title: "Stimmung nepalesischer Studierender in Deutschland",
-          tech: "Python • NLP • Reporting",
+          tech: "Python • NLP • Streamlit",
+          tags: ["Python", "NLP", "Pandas", "Streamlit"],
+          goal: "Erfahrungen, Herausforderungen und praktische Tipps nepalesischer Studierender in Deutschland systematisch auswerten.",
+          outcome:
+            "Themen-geclusterter Sentiment-Bericht und interaktiver Stichwort-Explorer für unstrukturierte Beiträge.",
           description:
             "Stimmungs- und Themenanalyse über Erfahrungen, Herausforderungen und Tipps nepalesischer Studierender.",
         },
@@ -355,51 +421,55 @@ export const pagesContent: Record<Lang, PagesContent> = {
     },
     timeline: {
       title: "Mein Werdegang",
-      subtitle: "Von Dhangadhi, Nepal zur Ausbildung in Deutschland",
+      subtitle: "Von Dhangadhi, Nepal zu europäischem Masterstudium & globaler Datenanalyse",
       items: [
         {
           year: "2024",
           title: "Bachelor of Computer Applications (BCA)",
-          place: "Dhangadhi, Nepal",
+          place: "Rajkot, Gujarat, Indien",
           detail: "Abschlussnote 70 % — Schwerpunkt Informatik, Datenbanken und Programmierung",
         },
         {
           year: "2024–2025",
           title: "Mitarbeit im Familienunternehmen",
           place: "Dhangadhi, Nepal",
-          detail: "Betrieb, Bestandskontrolle und Excel-Reporting im Einzelhandel der Familie",
+          detail:
+            "Digitalisierung von Finanzbüchern, Bestandskontrolle, Trendanalysen und Excel-Reporting — 30 % weniger manuelle Fehler",
         },
         {
           year: "2025",
-          title: "Goethe-Zertifikat B2 (Deutsch)",
-          place: "Goethe-Institut · Pune, Indien",
-          detail: "Zertifizierte Deutschkenntnisse auf Niveau B2 für Arbeit und Ausbildung",
+          title: "Vorbereitung auf die Lok-Sewa-Aayog-Prüfung (Public Service Commission)",
+          place: "Nepal",
+          detail:
+            "Gezielte technische Vorbereitung auf staatliche IT- und Computer-Officer-Stellen — Vertiefung der Grundlagen in Rechnerarchitektur, Datenbankmanagement, Netzwerken und Verwaltungssystemen",
+        },
+        {
+          year: "2025–2026",
+          title: "Fachliche Weiterbildung & MCA-Studium",
+          place: "Sikkim Manipal University · Remote",
+          detail:
+            "Vertiefung in Python, SQL, Power BI sowie Master-Kurse in Data Science und Machine Learning",
         },
         {
           year: "2026",
-          title: "Master of Computer Applications (MCA)",
-          place: "Sikkim Manipal University",
-          detail: "Laufend (2026–2028) — Schwerpunkt Data Science, Analytics und Machine Learning",
-        },
-        {
-          year: "2028",
-          title: "Ausbildung Fachinformatiker Daten- und Prozessanalyse",
-          place: "Deutschland",
-          detail: "Ziel: Ausbildungsjahrgang 2028 in Deutschland",
+          title: "Europäisches Masterstudium & globale Datenanalyse",
+          subtitle: "Fokus auf Masterprogramme, Stipendien & internationale Datenrollen",
+          detail:
+            "Vorbereitung auf weiterführende Studien in Europa bei gleichzeitiger Umsetzung von Datenanalyse-, BI-Dashboard- und Freelance-Beratungsprojekten.",
           goal: true,
         },
       ],
     },
     contact: {
       title: "Kontakt",
-      subtitle: "Offen für Ausbildungsangebote zum Jahrgang 2028",
+      subtitle: "Offen für Masterprogramme in Data Science & Analytics und globale Datenrollen",
       location: "Standort",
       email: "E-Mail",
       phone: "Telefon / WhatsApp",
       whatsappText: "Auf WhatsApp schreiben",
       github: "GitHub",
       linkedin: "LinkedIn",
-      availability: "Verfügbar für die Ausbildung in Deutschland 2028",
+      availability: "Verfügbar für Datenanalyse-Möglichkeiten",
       emailSubject: "Anfrage über das Portfolio — Manoj Chaudhary",
       sendMessage: "Nachricht senden",
       form: {

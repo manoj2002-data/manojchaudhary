@@ -1,4 +1,4 @@
-import { CalendarClock, Github } from "lucide-react";
+import { CalendarClock, CheckCircle2, ExternalLink, Github, Target } from "lucide-react";
 
 import { Reveal } from "@/components/Reveal";
 import { pagesContent, projectsGithub } from "@/data/pages";
@@ -16,30 +16,80 @@ export function ProjectCards() {
         {p.items.map((project, i) => (
           <li key={project.id}>
             <Reveal delay={(i % 3) * 110} className="h-full">
-              <article className="flex h-full min-h-64 flex-col rounded-lg border border-gold/50 bg-forest-deep/70 p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lift">
+              <article className="flex h-full flex-col rounded-lg border border-gold/50 bg-forest-deep/75 p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lift">
                 {/* Date badge floats so long titles wrap around it instead of overlapping. */}
                 <div className="flow-root">
                   <span className="float-right mb-1 ml-3 inline-flex items-center gap-1 rounded-md bg-gold px-2.5 py-1 text-[13px] font-semibold whitespace-nowrap text-forest-deep">
                     <CalendarClock className="size-3.5" aria-hidden="true" />
                     {project.date}
                   </span>
-                  <h2 className="text-2xl leading-tight font-semibold text-gold-light">{project.title}</h2>
+                  <h2 className="text-2xl leading-tight font-semibold text-gold-light">
+                    {project.title}
+                  </h2>
                 </div>
-                <p className="mt-2 text-sm font-medium text-sage-text">{project.tech}</p>
-                <p className="mt-2 mb-5 text-[15px] leading-normal text-cream/90">{project.description}</p>
-                <div className="mt-auto flex flex-wrap gap-2">
+
+                {/* Tech stack tags */}
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tech stack">
+                  {project.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded border border-gold/35 bg-forest/70 px-2 py-0.5 text-xs font-medium text-sage-text"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Problem / Goal */}
+                <div className="mt-4">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-gold uppercase">
+                    <Target className="size-3.5 shrink-0" aria-hidden="true" />
+                    {p.goalLabel}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-cream/90">{project.goal}</p>
+                </div>
+
+                {/* Key Outcome / Metric */}
+                <div className="mt-4 mb-5 rounded-md border border-gold/25 bg-forest/55 p-3">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-gold-light uppercase">
+                    <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
+                    {p.outcomeLabel}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-cream/85">{project.outcome}</p>
+                </div>
+
+                {/* Action buttons: Live Demo & GitHub Code */}
+                <div className="mt-auto grid grid-cols-2 gap-2.5">
+                  {project.demoUrl ? (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-md border border-gold/60 bg-gold/10 px-3 py-2 text-[13px] font-semibold text-gold-light transition-colors hover:bg-gold/20"
+                    >
+                      <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+                      {p.demoButton}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      title={p.demoSoon}
+                      className="inline-flex cursor-not-allowed items-center justify-center gap-1.5 rounded-md border border-gold/30 bg-forest/40 px-3 py-2 text-[13px] font-semibold text-cream/60"
+                    >
+                      <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+                      {p.demoButton}
+                    </button>
+                  )}
                   <a
                     href={projectsGithub.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md bg-gold px-3.5 py-2 text-[13px] font-semibold text-forest-deep transition-colors hover:bg-gold-light"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md bg-gold px-3 py-2 text-[13px] font-semibold text-forest-deep transition-colors hover:bg-gold-light"
                   >
-                    <Github className="size-4" aria-hidden="true" />
+                    <Github className="size-4 shrink-0" aria-hidden="true" />
                     {p.githubButton}
                   </a>
-                  <span className="rounded-md border border-gold/30 px-2.5 py-2 text-xs text-cream/75">
-                    {p.demoButton}
-                  </span>
                 </div>
               </article>
             </Reveal>
@@ -49,7 +99,9 @@ export function ProjectCards() {
 
       <p className="mx-auto mt-10 max-w-3xl text-center text-sm text-cream/85">
         {p.noteBefore}
-        <span className="mx-2 text-gold" aria-hidden="true">•</span>
+        <span className="mx-2 text-gold" aria-hidden="true">
+          •
+        </span>
         <a
           href={projectsGithub.url}
           target="_blank"
@@ -60,7 +112,9 @@ export function ProjectCards() {
         </a>
         {p.noteAfter.map((part) => (
           <span key={part}>
-            <span className="mx-2 text-gold" aria-hidden="true">•</span>
+            <span className="mx-2 text-gold" aria-hidden="true">
+              •
+            </span>
             {part}
           </span>
         ))}

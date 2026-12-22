@@ -35,10 +35,10 @@ describe("Projects page", () => {
 });
 
 describe("Timeline page", () => {
-  it("ends with the Ausbildung 2028 goal in both languages", () => {
+  it("flows chronologically and ends with the highlighted 2026 goal in both languages", () => {
     for (const lang of ["en", "de"] as const) {
       const items = pagesContent[lang].timeline.items;
-      expect(items.map((i) => i.year)).toEqual(["2024", "2024–2025", "2025", "2026", "2028"]);
+      expect(items.map((i) => i.year)).toEqual(["2024", "2024–2025", "2025", "2025–2026", "2026"]);
       expect(items.at(-1)?.goal).toBe(true);
     }
   });

@@ -54,6 +54,7 @@ export const navItems = [
 
 export type NavKey = (typeof navItems)[number]["key"];
 export type SkillId = "python" | "sql" | "excel" | "powerbi" | "german" | "analytics";
+export type ServiceId = "bi" | "modeling" | "policy";
 export type ProjectId = "noc" | "scholarship" | "debt";
 
 export interface SiteContent {
@@ -72,6 +73,7 @@ export interface SiteContent {
   };
   intro: { title: string; body: string }[];
   skills: { title: string; items: { id: SkillId; title: string; description: string }[] };
+  services: { title: string; items: { id: ServiceId; title: string; description: string }[] };
   projects: {
     title: string;
     githubButton: string;
@@ -106,26 +108,26 @@ export const content: Record<Lang, SiteContent> = {
     menu: "Menu",
     hero: {
       subtitleRole: "Data Analyst",
-      subtitlePlace: "Dhangadhi to Germany",
-      description: "Nepali Passport Holder • Ausbildung Fachinformatiker Daten- und Prozessanalyse",
-      location: "Germany • Class of 2028",
+      subtitlePlace: "Aspiring Master's Candidate in Data Science & Analytics",
+      description: "BCA Graduate • Turning Raw Data into Actionable Business & Research Insights",
+      location: "Based in Nepal • Open to European Universities, Roles & Remote Freelancing",
       viewCv: "View CV",
-      hireMe: "Hire Me",
+      hireMe: "Work With Me",
       skillTag: "Data Analyst • Python • Power BI • SQL",
       portraitAlt: "Portrait of Manoj Chaudhary",
     },
     intro: [
       {
         title: "Who I Am",
-        body: "I am Manoj Chaudhary from Dhangadhi, Nepal. Passionate Data Analyst bridging culture, technology, and learning. Moving from Dhangadhi to Germany to pursue Ausbildung in Data & Process Analysis to build data-driven solutions.",
+        body: "I am Manoj Chaudhary, a Data Analyst and BCA graduate from Dhangadhi, Nepal. Combining Python, SQL, Excel, and Power BI while actively learning German, I turn raw operational and research data into clear, actionable insights.",
       },
       {
         title: "My Journey",
-        body: "From Nepal to Germany — now preparing for Ausbildung Class of 2028. Combining academic background in Computer Applications with real-world business experience and bilingual growth in German (B2).",
+        body: "Built a strong computer applications foundation (BCA), drove reporting and process improvements in family retail operations, am currently building beginner German language skills, and am advancing toward a Master's degree in Data Science & Analytics in Europe.",
       },
       {
         title: "My Goal",
-        body: "To contribute as a skilled Fachinformatiker for data and process analysis, delivering insights that help businesses grow in Germany while embracing German work culture and precision.",
+        body: "To pursue graduate studies and scholarships in Europe while delivering reliable BI dashboards, predictive modeling, and research data analysis for international teams and freelance clients.",
       },
     ],
     skills: {
@@ -135,8 +137,32 @@ export const content: Record<Lang, SiteContent> = {
         { id: "sql", title: "SQL", description: "Queries, Joins, Data Modeling" },
         { id: "excel", title: "Excel", description: "Pivot Tables, Dashboards, VLOOKUP" },
         { id: "powerbi", title: "Power BI", description: "Dashboards, DAX, Visualization" },
-        { id: "german", title: "German B2", description: "Goethe B2 Certified, Business Ready" },
+        {
+          id: "german",
+          title: "Data Cleaning & Prep",
+          description: "Wrangling, Validation, Quality Assurance",
+        },
         { id: "analytics", title: "Data Analytics", description: "Insights, ETL, Reporting" },
+      ],
+    },
+    services: {
+      title: "Services & Collaboration",
+      items: [
+        {
+          id: "bi",
+          title: "BI & Interactive Dashboards",
+          description: "Power BI, KPI tracking, executive reporting",
+        },
+        {
+          id: "modeling",
+          title: "Data Cleaning & Predictive Modeling",
+          description: "Python, SQL, statistical forecasting",
+        },
+        {
+          id: "policy",
+          title: "Academic & Policy Data Analysis",
+          description: "Research datasets, survey analysis, visualizations",
+        },
       ],
     },
     projects: {
@@ -148,22 +174,22 @@ export const content: Record<Lang, SiteContent> = {
           id: "noc",
           title: "Nepal NOC Data Analysis",
           badge: "Data Analysis",
-          githubUrl: siteConfig.github.url,
-          demoUrl: null,
+          githubUrl: "https://github.com/manoj2002-data/nepal-noc-data-analysis",
+          demoUrl: "https://huggingface.co/spaces/Manoj2058/nepal-noc-data-analysis",
         },
         {
           id: "scholarship",
           title: "Scholarship Tracker",
           badge: "Scholarships",
-          githubUrl: siteConfig.github.url,
-          demoUrl: null,
+          githubUrl: "https://github.com/manoj2002-data/nepal-scholarship-tracker",
+          demoUrl: "https://nepal-scholarship-tracker-rrfo9ar7ucjmap3u485pps.streamlit.app/",
         },
         {
           id: "debt",
           title: "Debt Calculator",
           badge: "Calculator",
-          githubUrl: siteConfig.github.url,
-          demoUrl: null,
+          githubUrl: "https://github.com/manoj2002-data/debt-repayment-calculator",
+          demoUrl: "https://debt-repayment-calculator-5vvoes2xw7dx5cozohs6wa.streamlit.app/",
         },
       ],
     },
@@ -174,8 +200,11 @@ export const content: Record<Lang, SiteContent> = {
       connect: "Connect",
     },
     footer: {
-      heading: "Proudly Nepali — Dhangadhi to Germany",
-      line: ["Built for Ausbildung Germany 2028", "Available for Ausbildung Opportunities"],
+      heading: "Proudly Nepali — Building Data Solutions for a Global Stage",
+      line: [
+        "Aspiring Data Science & Analytics Master's Student",
+        "Open to Global Data Analytics Opportunities",
+      ],
     },
   },
 
@@ -191,26 +220,27 @@ export const content: Record<Lang, SiteContent> = {
     menu: "Menü",
     hero: {
       subtitleRole: "Datenanalyst",
-      subtitlePlace: "Von Dhangadhi nach Deutschland",
-      description: "Nepalesischer Staatsbürger • Ausbildung Fachinformatiker Daten- und Prozessanalyse",
-      location: "Deutschland • Jahrgang 2028",
+      subtitlePlace: "Angehender Master-Kandidat in Data Science & Analytics",
+      description:
+        "BCA-Absolvent • Rohdaten in fundierte Geschäfts- und Forschungserkenntnisse verwandeln",
+      location: "Ansässig in Nepal • Offen für europäische Hochschulen, Stellen & Freelancing",
       viewCv: "Lebenslauf ansehen",
-      hireMe: "Stellen Sie mich ein",
+      hireMe: "Zusammenarbeiten",
       skillTag: "Datenanalyst • Python • Power BI • SQL",
       portraitAlt: "Porträt von Manoj Chaudhary",
     },
     intro: [
       {
         title: "Wer ich bin",
-        body: "Ich bin Manoj Chaudhary aus Dhangadhi, Nepal. Leidenschaftlicher Datenanalyst, der Kultur, Technologie und Lernen verbindet. Ich gehe von Dhangadhi nach Deutschland, um eine Ausbildung in Daten- und Prozessanalyse zu absolvieren und datengetriebene Lösungen zu entwickeln.",
+        body: "Ich bin Manoj Chaudhary, Datenanalyst und BCA-Absolvent aus Dhangadhi, Nepal. Mit Python, SQL, Excel und Power BI sowie aktivem Deutschlernen verwandle ich Rohdaten in klare, umsetzbare Erkenntnisse.",
       },
       {
         title: "Mein Weg",
-        body: "Von Nepal nach Deutschland — derzeit in Vorbereitung auf die Ausbildung, Jahrgang 2028. Ich verbinde meinen akademischen Hintergrund in Computer Applications mit praktischer Geschäftserfahrung und zweisprachigem Wachstum auf Deutsch (B2).",
+        body: "Aufbauend auf meinem BCA-Studium habe ich Reporting-Prozesse im Familienbetrieb verbessert, baue derzeit Grundkenntnisse in Deutsch auf und bereite mich auf ein Masterstudium in Data Science & Analytics in Europa vor.",
       },
       {
         title: "Mein Ziel",
-        body: "Als qualifizierter Fachinformatiker für Daten- und Prozessanalyse Erkenntnisse liefern, die Unternehmen in Deutschland beim Wachsen helfen — mit Begeisterung für deutsche Arbeitskultur und Präzision.",
+        body: "Ein Masterstudium und Stipendien in Europa zu verfolgen und gleichzeitig BI-Dashboards, prädiktive Modelle und Forschungsdatenanalysen für internationale Teams und Auftraggeber zu liefern.",
       },
     ],
     skills: {
@@ -220,8 +250,32 @@ export const content: Record<Lang, SiteContent> = {
         { id: "sql", title: "SQL", description: "Abfragen, Joins, Datenmodellierung" },
         { id: "excel", title: "Excel", description: "Pivot-Tabellen, Dashboards, SVERWEIS" },
         { id: "powerbi", title: "Power BI", description: "Dashboards, DAX, Visualisierung" },
-        { id: "german", title: "Deutsch B2", description: "Goethe-Zertifikat B2, berufstauglich" },
+        {
+          id: "german",
+          title: "Datenbereinigung & -aufbereitung",
+          description: "Wrangling, Validierung, Qualitätssicherung",
+        },
         { id: "analytics", title: "Datenanalyse", description: "Erkenntnisse, ETL, Reporting" },
+      ],
+    },
+    services: {
+      title: "Leistungen & Zusammenarbeit",
+      items: [
+        {
+          id: "bi",
+          title: "BI & interaktive Dashboards",
+          description: "Power BI, KPI-Tracking, Management-Reporting",
+        },
+        {
+          id: "modeling",
+          title: "Datenbereinigung & Prognosemodelle",
+          description: "Python, SQL, statistische Prognosen",
+        },
+        {
+          id: "policy",
+          title: "Akademische & Policy-Datenanalyse",
+          description: "Forschungsdaten, Umfrageanalysen, Visualisierungen",
+        },
       ],
     },
     projects: {
@@ -233,22 +287,22 @@ export const content: Record<Lang, SiteContent> = {
           id: "noc",
           title: "Nepal-NOC-Datenanalyse",
           badge: "Datenanalyse",
-          githubUrl: siteConfig.github.url,
-          demoUrl: null,
+          githubUrl: "https://github.com/manoj2002-data/nepal-noc-data-analysis",
+          demoUrl: "https://huggingface.co/spaces/Manoj2058/nepal-noc-data-analysis",
         },
         {
           id: "scholarship",
           title: "Stipendien-Tracker",
           badge: "Stipendien",
-          githubUrl: siteConfig.github.url,
-          demoUrl: null,
+          githubUrl: "https://github.com/manoj2002-data/nepal-scholarship-tracker",
+          demoUrl: "https://nepal-scholarship-tracker-rrfo9ar7ucjmap3u485pps.streamlit.app/",
         },
         {
           id: "debt",
           title: "Schuldenrechner",
           badge: "Rechner",
-          githubUrl: siteConfig.github.url,
-          demoUrl: null,
+          githubUrl: "https://github.com/manoj2002-data/debt-repayment-calculator",
+          demoUrl: "https://debt-repayment-calculator-5vvoes2xw7dx5cozohs6wa.streamlit.app/",
         },
       ],
     },
@@ -259,8 +313,11 @@ export const content: Record<Lang, SiteContent> = {
       connect: "Vernetzen",
     },
     footer: {
-      heading: "Stolz auf Nepal — Von Dhangadhi nach Deutschland",
-      line: ["Für die Ausbildung in Deutschland 2028", "Offen für Ausbildungsangebote"],
+      heading: "Stolz auf Nepal — Datenlösungen für eine globale Bühne",
+      line: [
+        "Angehender Master-Student in Data Science & Analytics",
+        "Offen für globale Datenanalyse-Möglichkeiten",
+      ],
     },
   },
 };

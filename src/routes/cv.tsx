@@ -5,16 +5,17 @@ import { EuropassCV } from "@/components/cv/EuropassCV";
 export const Route = createFileRoute("/cv")({
   head: () => ({
     meta: [
-      { title: "Europass CV — Manoj Chaudhary, Data Analyst" },
+      { title: "CV — Manoj Chaudhary | Data Analyst" },
       {
         name: "description",
         content:
-          "Europass CV of Manoj Chaudhary, Data Analyst: BCA, MCA, Goethe B2, work experience, languages and digital skills — in English and German.",
+          "ATS-friendly European CV of Manoj Chaudhary, Data Analyst: BCA, ongoing MCA, Python, SQL, Power BI, work experience, CEFR languages and data projects.",
       },
-      { property: "og:title", content: "Europass CV — Manoj Chaudhary" },
+      { property: "og:title", content: "CV — Manoj Chaudhary, Data Analyst" },
       {
         property: "og:description",
-        content: "Curriculum vitae of Data Analyst Manoj Chaudhary, applicant for Ausbildung in Germany, Class of 2028.",
+        content:
+          "Curriculum vitae of Data Analyst Manoj Chaudhary — Aspiring M.Sc. Data Science & Analytics candidate.",
       },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary" },

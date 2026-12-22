@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { AboutHero } from "@/components/about/AboutHero";
+import { AcademicInterests } from "@/components/about/AcademicInterests";
 import { Certifications } from "@/components/about/Certifications";
 import { Education } from "@/components/about/Education";
 import { Experience } from "@/components/about/Experience";
@@ -13,12 +14,13 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Manoj Chaudhary's story from Dhangadhi, Nepal to Pune, India and Germany: BCA, MCA, Goethe B2, family business experience and languages.",
+          "Manoj Chaudhary's academic and professional profile: BCA graduate, Python, SQL & Power BI analyst, Goethe B2, pursuing a Master's in Data Science & Analytics in Europe.",
       },
       { property: "og:title", content: "About Me — Manoj Chaudhary" },
       {
         property: "og:description",
-        content: "Education, experience and languages of Data Analyst Manoj Chaudhary, Ausbildung Class of 2028.",
+        content:
+          "Education, experience, research interests and languages of Data Analyst Manoj Chaudhary — open to European Master's programs, roles and freelancing.",
       },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary" },
@@ -33,6 +35,7 @@ function AboutPage() {
       <AboutHero />
       <Education />
       <Experience />
+      <AcademicInterests />
       <Certifications />
       <Languages />
     </>
